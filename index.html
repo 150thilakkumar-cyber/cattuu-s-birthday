@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday ❤️</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      overflow-x:hidden;
+      background: linear-gradient(-45deg, #ff4d6d, #ff8fab, #ffc2d1, #ffe5ec);
+      background-size: 400% 400%;
+      animation: gradient 10s ease infinite;
+      min-height:100vh;
+      color:white;
+      text-align:center;
+    }
+
+    @keyframes gradient{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    .container{
+      padding:40px 20px;
+      position:relative;
+      z-index:2;
+    }
+
+    h1{
+      font-size:4rem;
+      margin-top:40px;
+      text-shadow:0 0 20px rgba(255,255,255,0.6);
+    }
+
+    .typing{
+      font-size:1.5rem;
+      margin-top:20px;
+      min-height:50px;
+    }
+
+    .btn{
+      margin-top:30px;
+      padding:15px 35px;
+      border:none;
+      border-radius:50px;
+      background:white;
+      color:#ff4d6d;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    .btn:hover{
+      transform:scale(1.1);
+    }
+
+    .hidden-message{
+      display:none;
+      margin-top:30px;
+      font-size:1.3rem;
+      animation:fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;}
+      to{opacity:1;}
+    }
+
+    .gallery{
+      margin-top:60px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+      padding:20px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:280px;
+      object-fit:cover;
+      border-radius:20px;
+      transition:0.4s;
+      box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .gallery img:hover{
+      transform:scale(1.05);
+    }
+
+    .countdown{
+      margin-top:50px;
+      font-size:2rem;
+      font-weight:bold;
+    }
+
+    /* Floating Hearts */
+
+    .heart{
+      position:fixed;
+      bottom:-20px;
+      color:white;
+      animation:float 6s linear infinite;
+      font-size:20px;
+      opacity:0.7;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+      }
+      100%{
+        transform:translateY(-100vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    footer{
+      margin-top:60px;
+      padding-bottom:30px;
+      font-size:1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Happy Birthday Caaaaattttttuuuu ❤️</h1>
+
+    <div class="typing" id="typing"></div>
+
+    <button class="btn" onclick="showMessage()">
+      Open Surprise 🎁
+    </button>
+
+    <div class="hidden-message" id="message">
+      I love you so much kanna.You are the best thing happened to me.Ni vala nen chana happy ga unda,ninnu nen inka happy ga chuskoneki try chestha I'll do anything to keep you happy kanna.Nuv naa rajyaniki yuvaranivi kanna.You are my everything,nuvvu nuv nannu chuskone rithi anni nannu nik roju rojuki inka padipoyyela chesthundi, nitho unte happy ga comfortable ga unta bubbu.
+
+Barya garu em ayna mir chana great andi aa dazzling eyes veskoni, cute fluffy fluffy buggalu,super soft lips,vammooo andhamaina devatha vi nuvvu.Every time i see you i'll be like #ninnu chudagane chittigunde gattigane kottukunnadhe. Nanna ninnu eppudu santhoshamga chuskunta raa nuv eppudu happy ga undu ni navvu entha baguntadho thelusa, nuv navvedi chusinapudella nen entha lucky persono ani realise aytha and adhi nak entha happiness isthundho thelusa kanna. Please eppudu happy ga undu wifeeee.
+
+Bubbu nen eppudu nitho ne unta kanna let's experience the life together,face whatever comes make our love strong,and have a very happy successfull life umahhh.Hehehe btw very much excited about our future.
+I dono ippati varaku emi ela aypoindho but way too happy that you are my wife now ,i'll promise you that i'll love you forever and ever.Sorry appudapudu arisesa adhi kaval ani cheyale and inko sari ala cheyanu ninnu baga chuskunta.
+Oii bujji catttttuuuu yee kukkapilla nuv ante chana istame.Eppudu nithone untadhe ninnu premisthu,adukuntu,visikisthu.
+
+inka em emo cheppali ippatiki nuv full happyyyy ga birthday chesko life long chepthu unde antha undhi ,cheptha unta.
+
+HAPPIIESSTT BIRTHDAY WIFFFEEYY. Have a very wonderful year ahead.
+
+
+    </div>
+
+    <div cxlass="countdown" id="countdown"></div>
+
+    <div class="gallery">
+      <!-- Replace these images with your own -->
+     
+      <img src="https://"C:\Users\91903\Downloads\WhatsApp Image 2026-05-12 at 9.33.50 PM.jpeg"
+alt="">
+    </div>
+
+    <footer>
+      HAPPY BIRTHDAY I LOVE YOU SO MUCH KANNA
+    </footer>
+
+  </div>
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <!-- Add your song file here -->
+    <source src="" type="audio/mp3">
+  </audio>
+
+  <script>
+
+    // Typing Effect
+    const text = "To the most beautiful girl in the world 🌍❤️";
+    let i = 0;
+
+    function typing(){
+      if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 70);
+      }
+    }
+
+    typing();
+
+    // Surprise Message
+    function showMessage(){
+      document.getElementById("message").style.display = "block";
+    }
+
+    // Countdown Timer
+    const birthday = new Date("13-05-2026 00:00:00").getTime();
+
+    setInterval(() => {
+
+      const now = new Date().getTime();
+      const distance = birthday - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+      document.getElementById("countdown").innerHTML =
+      `🎂 ${days}d ${hours}h ${minutes}m until your special day`;
+
+    },1000);
+
+    // Floating Hearts
+    function createHeart(){
+
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(()=>{
+        heart.remove();
+      },6000);
+    }
+
+    setInterval(createHeart, 300);
+
+  </script>
+
+</body>
+</html>
